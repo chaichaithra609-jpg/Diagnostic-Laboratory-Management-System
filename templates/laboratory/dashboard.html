@@ -1,0 +1,14 @@
+{% extends "laboratory/base.html" %}{% block title %}Dashboard | DLMS{% endblock %}{% block content %}
+<h1>Dashboard</h1><p class="muted">A simple overview of laboratory activities.</p>
+<div class="cards">
+<div class="card"><span>Patients</span><strong>{{ patient_count }}</strong><small>Registered patient records</small></div>
+<div class="card"><span>Doctors</span><strong>{{ doctor_count }}</strong><small>Doctor directory</small></div>
+<div class="card"><span>Available tests</span><strong>{{ test_count }}</strong><small>Active laboratory tests</small></div>
+<div class="card"><span>Test orders</span><strong>{{ order_count }}</strong><small>Orders visible to your account</small></div></div>
+<h2>Quick access</h2><div class="quick">
+<a href="{% url 'patients' %}"><b>Patients</b><span>View patient records</span></a>
+<a href="{% url 'doctors' %}"><b>Doctors</b><span>View doctor directory</span></a>
+<a href="{% url 'tests' %}"><b>Laboratory Tests</b><span>See available tests</span></a>
+<a href="{% url 'orders' %}"><b>Test Orders</b><span>Track test requests</span></a>
+<a href="{% url 'reports' %}"><b>Diagnostic Reports</b><span>View completed reports</span></a></div>
+{% endblock %}

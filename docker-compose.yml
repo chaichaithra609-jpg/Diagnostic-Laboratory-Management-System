@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: dlms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dlms_db
+      POSTGRES_USER: dlms_user
+      POSTGRES_PASSWORD: change_this_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - dlms_pgdata:/var/lib/postgresql/data
+volumes:
+  dlms_pgdata:
